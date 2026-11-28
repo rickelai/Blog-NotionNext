@@ -38,11 +38,21 @@ const SocialButton = () => {
 
   if (!finalLinks.length) return null
 
+  const decodeEmail = val => {
+    if (!val || val.includes('@')) return val
+    try {
+      return typeof window !== 'undefined'
+        ? window.atob(val)
+        : Buffer.from(val, 'base64').toString('utf8')
+    } catch {
+      return val
+    }
+  }
   return (
     <div className='flex items-center justify-center gap-2 flex-wrap'>
       {finalLinks.map(item => {
         const href = item.isMail
-          ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(item.href)}&su=${encodeURIComponent('來自 RICKE 部落格的合作與交流')}`
+          ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(decodeEmail(item.href))}&su=${encodeURIComponent('來自 RICKE 部落格的合作與交流')}`
           : item.href
         return (
           <a
