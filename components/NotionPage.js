@@ -43,6 +43,31 @@ const NotionPage = ({ post, className }) => {
       setActiveYoutubeId(match[1])
     }
     articleRoot.addEventListener('click', onYoutubeClick, true)
+    const fixYtThumbnails = () => {
+      articleRoot.querySelectorAll('.notion-yt-lite').forEach(ytLite => {
+        ytLite.style.aspectRatio = '16 / 9'
+        const picture = ytLite.querySelector('picture')
+        const img = ytLite.querySelector('img.notion-yt-thumbnail')
+        if (!img) return
+        const src = img.getAttribute('src') || img.currentSrc || ''
+        const match = src.match(/\/vi(?:_webp)?\/([^/]+)\//)
+        if (!match?.[1]) return
+        const fallbackUrl = `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg`
+        const applyFallback = () => {
+          picture?.querySelectorAll('source').forEach(s => s.remove())
+          img.src = fallbackUrl
+          img.style.width = '100%'
+          img.style.height = '100%'
+          img.style.objectFit = 'cover'
+        }
+        if (img.complete && img.naturalWidth === 0) {
+          applyFallback()
+        } else {
+          img.addEventListener('error', applyFallback, { once: true })
+        }
+      })
+    }
+    fixYtThumbnails()
     return () => {
       articleRoot.removeEventListener('click', onYoutubeClick, true)
     }
