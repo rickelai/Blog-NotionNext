@@ -6,7 +6,7 @@ import { isBrowser, loadExternalResource } from '@/lib/utils'
 import mediumZoom from '@fisch0920/medium-zoom'
 import 'katex/dist/katex.min.css'
 import dynamic from 'next/dynamic'
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { NotionRenderer } from 'react-notion-x'
 import OriginalityProof from './OriginalityProof'
 
@@ -26,6 +26,36 @@ const NotionPage = ({ post, className }) => {
   const articleRef = useRef(null)
   const zoomOwnerId = useId()
   const zoomSequence = useRef(0)
+  const [activeYoutubeId, setActiveYoutubeId] = useState(null)
+
+  useEffect(() => {
+    const articleRoot = articleRef.current
+    if (!articleRoot) return
+    const onYoutubeClick = event => {
+      const ytLite = event.target?.closest?.('.notion-yt-lite')
+      if (!ytLite) return
+      const thumb = ytLite.querySelector('img.notion-yt-thumbnail')
+      const src = thumb?.getAttribute('src') || thumb?.currentSrc || ''
+      const match = src.match(/\/vi(?:_webp)?\/([^/]+)\//)
+      if (!match?.[1]) return
+      event.preventDefault()
+      event.stopPropagation()
+      setActiveYoutubeId(match[1])
+    }
+    articleRoot.addEventListener('click', onYoutubeClick, true)
+    return () => {
+      articleRoot.removeEventListener('click', onYoutubeClick, true)
+    }
+  }, [post])
+
+  useEffect(() => {
+    if (!activeYoutubeId) return
+    const onKeyDown = e => {
+      if (e.key === 'Escape') setActiveYoutubeId(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeYoutubeId])
   const IMAGE_ZOOM_IN_WIDTH = siteConfig('IMAGE_ZOOM_IN_WIDTH', 1200)
   // 页面首次打开时执行的勾子
   useEffect(() => {
@@ -183,6 +213,32 @@ const NotionPage = ({ post, className }) => {
       <AdEmbed />
       <OriginalityProof proof={post?.originalityProof} />
       {hasCodeBlock(post?.blockMap) && <PrismMac />}
+      {activeYoutubeId && (
+        <div
+          className='fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm'
+          onClick={() => setActiveYoutubeId(null)}
+          role='dialog'
+          aria-modal='true'>
+          <div
+            className='relative w-full max-w-5xl aspect-video bg-black rounded-xl overflow-hidden shadow-2xl'
+            onClick={e => e.stopPropagation()}>
+            <button
+              type='button'
+              onClick={() => setActiveYoutubeId(null)}
+              aria-label='Close video'
+              className='absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center text-lg leading-none cursor-pointer'>
+              ✕
+            </button>
+            <iframe
+              className='w-full h-full'
+              src={`https://www.youtube.com/embed/${activeYoutubeId}?autoplay=1&rel=0`}
+              title='YouTube video player'
+              allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+              allowFullScreen
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
