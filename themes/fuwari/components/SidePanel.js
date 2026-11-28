@@ -59,7 +59,7 @@ const SidePanel = props => {
       {showToc && (
         <section className='fuwari-card p-4'>
           <h3 className='text-sm font-semibold mb-3 px-3 tracking-wide uppercase text-[var(--fuwari-muted)]'>
-            {locale?.ARTICLE?.TABLE_OF_CONTENT || '目录'}
+            {locale?.ARTICLE?.TABLE_OF_CONTENT || '目錄'}
           </h3>
           <Toc toc={post.toc} />
         </section>
