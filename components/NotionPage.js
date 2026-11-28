@@ -31,35 +31,57 @@ const NotionPage = ({ post, className }) => {
   useEffect(() => {
     const articleRoot = articleRef.current
     if (!articleRoot) return
+    const extractYoutubeId = ytLite => {
+      if (ytLite.dataset.ytId) return ytLite.dataset.ytId
+      const thumb = ytLite.querySelector('img.notion-yt-thumbnail')
+      const imgSrc = thumb?.getAttribute('src') || thumb?.currentSrc || ''
+      const imgMatch = imgSrc.match(/\/vi(?:_webp)?\/([^/]+)\//)
+      if (imgMatch?.[1]) return imgMatch[1]
+      const wrapper = ytLite.closest('.notion-asset-wrapper-video')
+      const cls = [...(wrapper?.classList || [])].find(c => c.startsWith('notion-block-'))
+      if (cls && post?.blockMap?.block) {
+        const rawHex = cls.replace('notion-block-', '')
+        const uuid = rawHex.length === 32
+          ? `${rawHex.slice(0, 8)}-${rawHex.slice(8, 12)}-${rawHex.slice(12, 16)}-${rawHex.slice(16, 20)}-${rawHex.slice(20)}`
+          : rawHex
+        const blk = post.blockMap.block[uuid]?.value || post.blockMap.block[rawHex]?.value
+        const srcUrl = blk?.properties?.source?.[0]?.[0] || blk?.format?.display_source || ''
+        const urlMatch = srcUrl.match(/(?:youtu\.be\/|v=|\/embed\/)([A-Za-z0-9_-]{11})/)
+        if (urlMatch?.[1]) return urlMatch[1]
+      }
+      return null
+    }
     const onYoutubeClick = event => {
       const ytLite = event.target?.closest?.('.notion-yt-lite')
       if (!ytLite) return
-      const thumb = ytLite.querySelector('img.notion-yt-thumbnail')
-      const src = thumb?.getAttribute('src') || thumb?.currentSrc || ''
-      const match = src.match(/\/vi(?:_webp)?\/([^/]+)\//)
-      if (!match?.[1]) return
+      const videoId = extractYoutubeId(ytLite)
+      if (!videoId) return
       event.preventDefault()
       event.stopPropagation()
-      setActiveYoutubeId(match[1])
+      setActiveYoutubeId(videoId)
     }
     articleRoot.addEventListener('click', onYoutubeClick, true)
     const fixYtThumbnails = () => {
       articleRoot.querySelectorAll('.notion-yt-lite').forEach(ytLite => {
-        ytLite.style.aspectRatio = '16 / 9'
+        const videoId = extractYoutubeId(ytLite)
+        if (!videoId) return
+        ytLite.dataset.ytId = videoId
+        const parent = ytLite.parentElement
+        if (parent) {
+          parent.style.position = 'relative'
+          parent.style.width = '100%'
+          parent.style.height = '0px'
+          parent.style.paddingBottom = '56.25%'
+        }
+        ytLite.style.position = 'absolute'
+        ytLite.style.inset = '0'
         ytLite.style.width = '100%'
+        ytLite.style.height = '100%'
+        ytLite.style.backgroundImage = `url("https://i.ytimg.com/vi/${videoId}/hqdefault.jpg")`
+        ytLite.style.backgroundSize = 'cover'
+        ytLite.style.backgroundPosition = 'center'
         const picture = ytLite.querySelector('picture')
-        const img = ytLite.querySelector('img.notion-yt-thumbnail')
-        if (!img) return
-        const src = img.getAttribute('src') || img.currentSrc || ''
-        const match = src.match(/\/vi(?:_webp)?\/([^/]+)\//)
-        if (!match?.[1]) return
-        picture?.querySelectorAll('source').forEach(s => s.remove())
-        const hqUrl = `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg`
-        if (img.getAttribute('src') !== hqUrl) img.setAttribute('src', hqUrl)
-        img.src = hqUrl
-        img.style.width = '100%'
-        img.style.height = '100%'
-        img.style.objectFit = 'cover'
+        if (picture) picture.style.display = 'none'
       })
     }
     fixYtThumbnails()
