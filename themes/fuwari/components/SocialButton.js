@@ -41,20 +41,16 @@ const SocialButton = () => {
   return (
     <div className='flex items-center justify-center gap-2 flex-wrap'>
       {finalLinks.map(item => {
-        const href = item.isMail ? undefined : item.href
+        const href = item.isMail
+          ? `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(item.href)}&su=${encodeURIComponent('來自 RICKE 部落格的合作與交流')}`
+          : item.href
         return (
           <a
             key={item.key}
             href={href}
-            onClick={
-              item.isMail
-                ? e => handleEmailClick(e, emailIcon, item.href)
-                : undefined
-            }
-            target={item.isMail ? undefined : '_blank'}
-            rel={item.isMail ? undefined : 'noopener noreferrer'}
+            target='_blank'
+            rel='noopener noreferrer'
             aria-label={item.label}
-            ref={item.isMail ? emailIcon : undefined}
             className='fuwari-social-btn'>
             <i className={item.icon} />
           </a>
