@@ -56,13 +56,13 @@ const PostCard = ({ post }) => {
   })()
 
   return (
-    <article className='fuwari-card fuwari-card-hover p-4 relative w-full max-w-full min-w-0'>
+    <article className='fuwari-card fuwari-card-hover p-5 relative w-full max-w-full min-w-0'>
       <div
         className={`fuwari-post-card-grid w-full min-w-0 md:grid md:gap-4 md:items-stretch min-h-[178px]`}
         style={{ gridTemplateColumns }}>
         <div className='min-w-0 flex-1 md:pr-1'>
-          <h2 className='fuwari-post-title text-[2rem] font-bold mb-1.5 leading-tight'>
-            <SmartLink href={post.href || `/${post.slug}`} className='hover:opacity-90 transition-opacity'>
+          <h2 className='fuwari-post-title text-xl md:text-[1.42rem] font-bold mb-2 leading-snug tracking-tight'>
+            <SmartLink href={post.href || `/${post.slug}`} className='hover:text-[var(--fuwari-primary)] transition-colors duration-200'>
               {post.title}
             </SmartLink>
           </h2>
