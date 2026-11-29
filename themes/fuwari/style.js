@@ -17,14 +17,14 @@ const Style = () => {
     }
 
     .dark #theme-fuwari {
-      --fuwari-bg: #0d1117;
-      --fuwari-bg-soft: #131a25;
-      --fuwari-surface: #171f2c;
-      --fuwari-muted: #9ca3af;
+      --fuwari-bg: #0b0f16;
+      --fuwari-bg-soft: #1a2332;
+      --fuwari-surface: #131a25;
+      --fuwari-muted: #a6b0bf;
       --fuwari-text: #f3f4f6;
-      --fuwari-primary: #d3bf53;
-      --fuwari-primary-soft: rgba(211, 191, 83, 0.2);
-      --fuwari-border: #283446;
+      --fuwari-primary: #e0c45c;
+      --fuwari-primary-soft: rgba(224, 196, 92, 0.16);
+      --fuwari-border: rgba(255, 255, 255, 0.085);
       --fuwari-gradient: linear-gradient(135deg, var(--fuwari-primary) 0%, color-mix(in oklab, var(--fuwari-primary) 70%, #ffffff) 100%);
     }
 
@@ -50,7 +50,8 @@ const Style = () => {
 
     #theme-fuwari .fuwari-card-hover:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.12);
+      border-color: color-mix(in oklab, var(--fuwari-primary) 42%, var(--fuwari-border));
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
     }
 
     #theme-fuwari .fuwari-cover-wrap {
@@ -144,7 +145,7 @@ const Style = () => {
       height: 2.1rem;
       border-radius: 0.65rem;
       border: 1px solid color-mix(in oklab, var(--fuwari-border) 75%, transparent);
-      background: color-mix(in oklab, var(--fuwari-bg-soft) 82%, #fff);
+      background: var(--fuwari-bg-soft);
       color: color-mix(in oklab, var(--fuwari-primary) 56%, var(--fuwari-muted));
       font-size: .86rem;
       display: inline-flex;
@@ -204,8 +205,9 @@ const Style = () => {
 
     #theme-fuwari .fuwari-hero {
       position: relative;
-      min-height: 56vh;
-      max-height: 72vh;
+      min-height: 240px;
+      height: 32vh;
+      max-height: 340px;
       border-radius: 0;
       margin-top: -92px;
       padding-top: 92px;
@@ -231,7 +233,7 @@ const Style = () => {
         border-radius: 1rem;
       }
       #theme-fuwari .fuwari-post-title {
-        font-size: 2rem !important;
+        font-size: 1.25rem !important;
       }
       #theme-fuwari .fuwari-summary {
         -webkit-line-clamp: 2;
@@ -251,12 +253,7 @@ const Style = () => {
     #theme-fuwari .fuwari-hero-mask {
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        120deg,
-        rgba(15, 23, 42, 0.32) 0%,
-        rgba(15, 23, 42, 0.14) 55%,
-        rgba(15, 23, 42, 0.04) 100%
-      );
+      background: linear-gradient(to bottom, rgba(11, 15, 22, 0.25) 0%, rgba(11, 15, 22, 0.45) 55%, var(--fuwari-bg) 100%);
       z-index: 1;
     }
     #theme-fuwari .fuwari-hero-btn {
@@ -336,8 +333,8 @@ const Style = () => {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-size: .76rem;
-      color: #8c9097;
+      font-size: .8rem;
+      color: var(--fuwari-muted);
       min-height: 1.5rem;
     }
     @media (max-width: 1023px) {
@@ -365,7 +362,7 @@ const Style = () => {
       border-radius: 0;
       background: transparent;
       border: none;
-      color: #777d86;
+      color: var(--fuwari-muted);
       flex: 0 0 auto;
     }
     #theme-fuwari .fuwari-meta-icon {
@@ -377,18 +374,18 @@ const Style = () => {
       justify-content: center;
       font-size: .72rem;
       color: color-mix(in oklab, var(--fuwari-primary) 72%, #9aa0aa);
-      background: color-mix(in oklab, var(--fuwari-primary) 13%, #faf8ed);
+      background: var(--fuwari-primary-soft);
       border: 1px solid color-mix(in oklab, var(--fuwari-primary) 16%, var(--fuwari-border));
     }
     #theme-fuwari .fuwari-meta-text {
-      color: #7d838d;
+      color: var(--fuwari-muted);
     }
     #theme-fuwari .fuwari-meta-tags {
       display: inline-flex;
       align-items: center;
       gap: .28rem;
       min-height: 1.28rem;
-      color: #838892;
+      color: var(--fuwari-muted);
       flex: 0 0 auto;
     }
     #theme-fuwari .fuwari-meta-tags i {
@@ -400,7 +397,7 @@ const Style = () => {
       justify-content: center;
       font-size: .72rem;
       color: color-mix(in oklab, var(--fuwari-primary) 72%, #9aa0aa);
-      background: color-mix(in oklab, var(--fuwari-primary) 13%, #faf8ed);
+      background: var(--fuwari-primary-soft);
       border: 1px solid color-mix(in oklab, var(--fuwari-primary) 16%, var(--fuwari-border));
     }
     #theme-fuwari .fuwari-post-title {
@@ -605,6 +602,15 @@ const Style = () => {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
     }
+
+    #theme-fuwari #article-wrapper .notion { font-size: 1.03rem; line-height: 1.85; letter-spacing: 0.01em; }
+    #theme-fuwari #article-wrapper .notion-text { padding: 0.35rem 0; }
+    #theme-fuwari #article-wrapper .notion-h2 { margin-top: 2rem; margin-bottom: 0.75rem; padding-left: 0.75rem; border-left: 3px solid var(--fuwari-primary); }
+    #theme-fuwari #article-wrapper .notion-asset-wrapper-image img { border-radius: 12px; border: 1px solid var(--fuwari-border); }
+    #theme-fuwari #article-wrapper .notion-yt-lite { border-radius: 12px; border: 1px solid var(--fuwari-border); overflow: hidden; cursor: pointer; transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+    #theme-fuwari #article-wrapper .notion-yt-lite:hover { transform: translateY(-2px); border-color: color-mix(in oklab, var(--fuwari-primary) 55%, var(--fuwari-border)); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); }
+    #theme-fuwari a:focus-visible, #theme-fuwari button:focus-visible { outline: 2px solid var(--fuwari-primary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { #theme-fuwari * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
 
       ${themeConsoleStyle('fuwari', CONFIG)}
   `}</style>
