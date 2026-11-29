@@ -41,36 +41,40 @@ const Header = ({ locale, customNav, customMenu, searchModal }) => {
         </SmartLink>
         <MenuList locale={locale} customNav={customNav} customMenu={customMenu} />
         <div className='hidden md:flex items-center justify-end gap-2 relative'>
-          <button type='button' onClick={handleSearch} className='fuwari-tool-btn'>
+          <button type='button' onClick={handleSearch} aria-label={locale?.NAV?.SEARCH || '搜尋'} title={locale?.NAV?.SEARCH || '搜尋'} className='fuwari-tool-btn'>
             <i className='fas fa-search' />
           </button>
           {!paletteFixed && (
             <button
               type='button'
               data-fuwari-palette-trigger
+              aria-label='主題配色'
+              title='主題配色'
               onClick={() => setShowPalette(v => !v)}
               className='fuwari-tool-btn'>
               <i className='fas fa-palette' />
             </button>
           )}
-          <button type='button' onClick={toggleDarkMode} className='fuwari-tool-btn'>
+          <button type='button' onClick={toggleDarkMode} aria-label={isDarkMode ? '切換淺色模式' : '切換深色模式'} title={isDarkMode ? '切換淺色模式' : '切換深色模式'} className='fuwari-tool-btn'>
             {isDarkMode ? '☀' : '☾'}
           </button>
         </div>
         <div className='md:hidden flex items-center justify-end gap-2 relative'>
-          <button type='button' onClick={handleSearch} className='fuwari-tool-btn'>
+          <button type='button' onClick={handleSearch} aria-label={locale?.NAV?.SEARCH || '搜尋'} title={locale?.NAV?.SEARCH || '搜尋'} className='fuwari-tool-btn'>
             <i className='fas fa-search' />
           </button>
           {!paletteFixed && (
             <button
               type='button'
               data-fuwari-palette-trigger
+              aria-label='主題配色'
+              title='主題配色'
               onClick={() => setShowPalette(v => !v)}
               className='fuwari-tool-btn'>
               <i className='fas fa-palette' />
             </button>
           )}
-          <button type='button' onClick={toggleDarkMode} className='fuwari-tool-btn'>
+          <button type='button' onClick={toggleDarkMode} aria-label={isDarkMode ? '切換淺色模式' : '切換深色模式'} title={isDarkMode ? '切換淺色模式' : '切換深色模式'} className='fuwari-tool-btn'>
             {isDarkMode ? '☀' : '☾'}
           </button>
           <MobileNav locale={locale} customNav={customNav} customMenu={customMenu} />
@@ -82,4 +86,3 @@ const Header = ({ locale, customNav, customMenu, searchModal }) => {
 }
 
 export default Header
-
