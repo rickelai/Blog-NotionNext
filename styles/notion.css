@@ -2334,3 +2334,17 @@ html.dark .notion-tabs-panel {
   width: 100%;
   min-width: 100%;
 }
+/* 文章內獨立圖片縮小 1/3（桌機版 66.67% 置中，點擊仍可放大看原圖；多欄並排維持欄寬） */
+@media (min-width: 640px) {
+  .notion-asset-wrapper-image {
+    min-width: 0;
+    width: 66.67%;
+    max-width: 66.67%;
+    margin: 0.75rem auto;
+  }
+
+  .notion-column .notion-asset-wrapper-image {
+    width: 100%;
+    max-width: 100%;
+  }
+}
