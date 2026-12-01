@@ -26,7 +26,7 @@ const NotionPage = ({ post, className }) => {
   const articleRef = useRef(null)
   const zoomOwnerId = useId()
   const zoomSequence = useRef(0)
-  const [activeYoutubeId, setActiveYoutubeId] = useState(null)
+  const [activeYoutubeId, setActiveYoutubeId] = useState('')
 
   useEffect(() => {
     const articleRoot = articleRef.current
@@ -95,7 +95,7 @@ const NotionPage = ({ post, className }) => {
   useEffect(() => {
     if (!activeYoutubeId) return
     const onKeyDown = e => {
-      if (e.key === 'Escape') setActiveYoutubeId(null)
+      if (e.key === 'Escape') setActiveYoutubeId('')
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
@@ -260,7 +260,7 @@ const NotionPage = ({ post, className }) => {
       {activeYoutubeId && (
         <div
           className='fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm'
-          onClick={() => setActiveYoutubeId(null)}
+          onClick={() => setActiveYoutubeId('')}
           role='dialog'
           aria-modal='true'>
           <div
@@ -268,7 +268,7 @@ const NotionPage = ({ post, className }) => {
             onClick={e => e.stopPropagation()}>
             <button
               type='button'
-              onClick={() => setActiveYoutubeId(null)}
+              onClick={() => setActiveYoutubeId('')}
               aria-label='Close video'
               className='absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-black flex items-center justify-center text-lg leading-none cursor-pointer'>
               ✕
